@@ -19,16 +19,15 @@ Built with Swift, AppKit, Carbon hotkeys, and `SMAppService`. No Electron, no ba
 - Apple Silicon (`arm64`)
 
 ## Install from Releases
-1. Download `Matte-v1.1.0-macOS.zip` from the [Releases](../../releases) page and unzip it.
-2. Move `Matte.app` to `/Applications/`.
-3. Because the release is **ad-hoc signed** (not Apple notarized), macOS Gatekeeper may block the first launch. Either allow it in **System Settings → Privacy & Security**, or run:
+1. Download **`Matte-v1.1.0-macOS.dmg`** from the [v1.1.0 Release](https://github.com/SarveshRasal/Matte/releases/tag/v1.1.0), open it, and drag **Matte.app** into **Applications**. *(Alternatively, download `Matte-v1.1.0-macOS.zip`, unzip it, and move `Matte.app` to `/Applications/`.)*
+2. Because the release is **ad-hoc signed** (not Apple notarized), macOS Gatekeeper may block the first launch. Either allow it in **System Settings → Privacy & Security**, or run:
 
 ```zsh
 xattr -dr com.apple.quarantine /Applications/Matte.app
 open /Applications/Matte.app
 ```
 
-Verify the download checksum if you want:
+Verify download checksums if you want:
 ```zsh
 shasum -a 256 -c SHA256SUMS.txt
 ```
