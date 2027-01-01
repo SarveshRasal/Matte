@@ -1,0 +1,6 @@
+.DS_Store
+Matte.app/
+release/
+*.zip
+*.dmg
+*.icns
