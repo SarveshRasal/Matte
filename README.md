@@ -1,3 +1,7 @@
+<p>
+  <img src="assets/AppIcon-1024.png" width="96" alt="Matte app icon" />
+</p>
+
 # Matte
 
 A tiny, zero-permission native macOS menu bar app that gives your screen a **static** matte film-grain texture (and optional subtle vignette) across every connected display.
@@ -19,7 +23,7 @@ Built with Swift, AppKit, Carbon hotkeys, and `SMAppService`. No Electron, no ba
 - Apple Silicon (`arm64`)
 
 ## Install from Releases
-1. Download **`Matte-v1.1.0-macOS.dmg`** from the [v1.1.0 Release](https://github.com/SarveshRasal/Matte/releases/tag/v1.1.0), open it, and drag **Matte.app** into **Applications**. *(Alternatively, download `Matte-v1.1.0-macOS.zip`, unzip it, and move `Matte.app` to `/Applications/`.)*
+1. Download **`Matte-v1.1.1-macOS.dmg`** from the latest release on [SarveshRasal/Matte](https://github.com/SarveshRasal/Matte), open it, and drag **Matte.app** into **Applications**. *(Alternatively, download `Matte-v1.1.1-macOS.zip`, unzip it, and move `Matte.app` to `/Applications/`.)*
 2. Because the release is **ad-hoc signed** (not Apple notarized), macOS Gatekeeper may block the first launch. Either allow it in **System Settings → Privacy & Security**, or run:
 
 ```zsh
