@@ -461,7 +461,7 @@ final class ControlsViewController: NSViewController {
 
         let title = NSTextField(labelWithString: "Matte")
         title.font = .systemFont(ofSize: 15, weight: .semibold)
-        let ver = NSTextField(labelWithString: "1.1.2")
+        let ver = NSTextField(labelWithString: "1.1.3")
         ver.font = .systemFont(ofSize: 11, weight: .medium)
         ver.textColor = .tertiaryLabelColor
         let titleGroup = NSStackView(views: [title, ver])
@@ -849,19 +849,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func makeMenuBarIcon(active: Bool) -> NSImage {
-        let size = NSSize(width: 18, height: 18)
+        let size = NSSize(width: 20, height: 18)
         let image = NSImage(size: size, flipped: false) { _ in
             NSColor.black.setFill()
             NSColor.black.setStroke()
 
-            let cx: CGFloat = 8.4
-            let cy: CGFloat = 8.5
-            let r: CGFloat = 5.9
+            let cx: CGFloat = 9.0
+            let cy: CGFloat = 8.9
+            let r: CGFloat = 6.9
             let circleRect = NSRect(x: cx - r, y: cy - r, width: r * 2, height: r * 2)
 
-            let dotX: CGFloat = 14.7
-            let dotY: CGFloat = 14.4
-            let dotR: CGFloat = 1.4
+            let dotX: CGFloat = 16.4
+            let dotY: CGFloat = 15.1
+            let dotR: CGFloat = 1.5
 
             if active {
                 NSGraphicsContext.saveGraphicsState()
@@ -871,9 +871,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 NSGraphicsContext.restoreGraphicsState()
 
                 let columns: [(dx: CGFloat, yOffsets: [CGFloat], dotRadius: CGFloat)] = [
-                    (1.35, [-4.3, -2.58, -0.86, 0.86, 2.58, 4.3], 0.66),
-                    (3.15, [-3.4, -1.7, 0.0, 1.7, 3.4], 0.52),
-                    (4.75, [-1.5, 0.0, 1.5], 0.40)
+                    (1.55, [-5.0, -3.0, -1.0, 1.0, 3.0, 5.0], 0.76),
+                    (3.65, [-4.0, -2.0, 0.0, 2.0, 4.0], 0.60),
+                    (5.50, [-1.8, 0.0, 1.8], 0.45)
                 ]
                 for col in columns {
                     for dy in col.yOffsets {
@@ -893,12 +893,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 let satRect = NSRect(x: dotX - dotR, y: dotY - dotR, width: dotR * 2, height: dotR * 2)
                 NSBezierPath(ovalIn: satRect).fill()
             } else {
-                let ring = NSBezierPath(ovalIn: circleRect.insetBy(dx: 0.6, dy: 0.6))
-                ring.lineWidth = 1.25
+                let ring = NSBezierPath(ovalIn: circleRect.insetBy(dx: 0.65, dy: 0.65))
+                ring.lineWidth = 1.35
                 ring.stroke()
 
-                let sat = NSBezierPath(ovalIn: NSRect(x: dotX - 1.2, y: dotY - 1.2, width: 2.4, height: 2.4))
-                sat.lineWidth = 1.1
+                let sat = NSBezierPath(ovalIn: NSRect(x: dotX - 1.3, y: dotY - 1.3, width: 2.6, height: 2.6))
+                sat.lineWidth = 1.15
                 sat.stroke()
             }
             return true
