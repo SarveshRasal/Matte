@@ -461,7 +461,7 @@ final class ControlsViewController: NSViewController {
 
         let title = NSTextField(labelWithString: "Matte")
         title.font = .systemFont(ofSize: 15, weight: .semibold)
-        let ver = NSTextField(labelWithString: "1.1")
+        let ver = NSTextField(labelWithString: "1.1.2")
         ver.font = .systemFont(ofSize: 11, weight: .medium)
         ver.textColor = .tertiaryLabelColor
         let titleGroup = NSStackView(views: [title, ver])
@@ -848,17 +848,73 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         overlay.setPausedForApp(s.excludedBundleIDs.contains(app.bundleID))
     }
 
+    private func makeMenuBarIcon(active: Bool) -> NSImage {
+        let size = NSSize(width: 18, height: 18)
+        let image = NSImage(size: size, flipped: false) { _ in
+            NSColor.black.setFill()
+            NSColor.black.setStroke()
+
+            let cx: CGFloat = 8.4
+            let cy: CGFloat = 8.5
+            let r: CGFloat = 5.9
+            let circleRect = NSRect(x: cx - r, y: cy - r, width: r * 2, height: r * 2)
+
+            let dotX: CGFloat = 14.7
+            let dotY: CGFloat = 14.4
+            let dotR: CGFloat = 1.4
+
+            if active {
+                NSGraphicsContext.saveGraphicsState()
+                let leftClip = NSBezierPath(rect: NSRect(x: 0, y: 0, width: cx, height: size.height))
+                leftClip.addClip()
+                NSBezierPath(ovalIn: circleRect).fill()
+                NSGraphicsContext.restoreGraphicsState()
+
+                let columns: [(dx: CGFloat, yOffsets: [CGFloat], dotRadius: CGFloat)] = [
+                    (1.35, [-4.3, -2.58, -0.86, 0.86, 2.58, 4.3], 0.66),
+                    (3.15, [-3.4, -1.7, 0.0, 1.7, 3.4], 0.52),
+                    (4.75, [-1.5, 0.0, 1.5], 0.40)
+                ]
+                for col in columns {
+                    for dy in col.yOffsets {
+                        if hypot(col.dx, dy) <= r - 0.15 {
+                            let dr = col.dotRadius
+                            let dotRect = NSRect(
+                                x: cx + col.dx - dr,
+                                y: cy + dy - dr,
+                                width: dr * 2,
+                                height: dr * 2
+                            )
+                            NSBezierPath(ovalIn: dotRect).fill()
+                        }
+                    }
+                }
+
+                let satRect = NSRect(x: dotX - dotR, y: dotY - dotR, width: dotR * 2, height: dotR * 2)
+                NSBezierPath(ovalIn: satRect).fill()
+            } else {
+                let ring = NSBezierPath(ovalIn: circleRect.insetBy(dx: 0.6, dy: 0.6))
+                ring.lineWidth = 1.25
+                ring.stroke()
+
+                let sat = NSBezierPath(ovalIn: NSRect(x: dotX - 1.2, y: dotY - 1.2, width: 2.4, height: 2.4))
+                sat.lineWidth = 1.1
+                sat.stroke()
+            }
+            return true
+        }
+        image.isTemplate = true
+        return image
+    }
+
     private func updateStatusIcon() {
         guard let button = statusItem.button else { return }
         let s = GrainSettings.shared
         let active = s.isEnabled && !overlay.isPausedForApp
-        let symbolName = active ? "circle.dotted" : "circle.dashed"
-        if let image = NSImage(systemSymbolName: symbolName, accessibilityDescription: "Matte") {
-            image.isTemplate = true
-            button.image = image
-        } else {
-            button.title = active ? "●" : "○"
-        }
+        let image = makeMenuBarIcon(active: active)
+        image.accessibilityDescription = "Matte"
+        button.image = image
+        button.title = ""
         button.alphaValue = active ? 1.0 : (overlay.isPausedForApp && s.isEnabled ? 0.72 : 0.45)
         if !s.isEnabled {
             button.toolTip = "Matte (Off) — ⌃⌥G to toggle"
